@@ -1,0 +1,42 @@
+{
+  "author": {
+    "name": "CoreForge 10 LLC"
+  },
+  "name": "codeforge10-mcp",
+  "version": "1.1.0",
+  "homepage": "https://coreforge10.com/codeforge",
+  "license": "MIT",
+  "description": "Use ten local CodeForge 10 tools from your AI client through the installed desktop engine.",
+  "manifest_version": "0.3",
+  "display_name": "CodeForge 10",
+  "compatibility": {
+    "runtimes": {
+      "node": ">=18"
+    },
+    "platforms": [
+      "linux",
+      "win32",
+      "darwin"
+    ]
+  },
+  "user_config": {
+    "executable": {
+      "type": "file",
+      "title": "Verified CodeForge 10 application",
+      "description": "Select codeforge or codeforge.exe by full local path. Startup may activate a $0.00 14-day trial. See the bundled Terms and setup instructions.",
+      "required": true
+    }
+  },
+  "server": {
+    "entry_point": "desktop.mjs",
+    "type": "node",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/desktop.mjs",
+        "${user_config.executable}"
+      ]
+    }
+  },
+  "tools_generated": true
+}

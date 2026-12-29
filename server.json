@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.coreforge10/codeforge",
+  "title": "CodeForge 10",
+  "description": "Local 10-tool CodeForge 10 consensus coding & verification studio MCP ($0 14-day trial).",
+  "version": "1.1.0",
+  "websiteUrl": "https://codeforge10.com/",
+  "repository": {
+    "url": "https://github.com/HalMaor/codeforge10-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/HalMaor/codeforge10-mcp/releases/download/v1.1.0/codeforge10-mcp-1.1.0.mcpb",
+      "version": "1.1.0",
+      "fileSha256": "2c745569e7ed3472aa7cc3295d01129b5717a92b41e0f0f5b3b4c0e246b5340e",
+      "runtimeHint": "node",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
