@@ -1,5 +1,7 @@
 # CodeForge 10 MCP & VS Code Connector (`v1.1.0`)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-halmaor-codeforge10-mcp-6f66c496/badge.svg)](https://www.tensorblock.co/mcp/servers/github-halmaor-codeforge10-mcp-6f66c496)
+
 **CoreForge 10 LLC** · [https://codeforge10.com/](https://codeforge10.com/) · [https://coreforge10.com/codeforge/](https://coreforge10.com/codeforge/) · MIT Connector License
 
 Thin, zero-engine MIT stdio Model Context Protocol (`MCP`) and VS Code connector for **CodeForge 10 v1.1.0** — the local 1–4 model consensus software development, live GUI preview, and sandboxed verification studio paired with **CoreForge 10 v3.2.0** and **CF-10 DB-Stream v1.0.2** under one shared machine license (`cf10_bundle_shared`).
