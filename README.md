@@ -21,6 +21,8 @@ Zero-ceremony plug-and-play VS Code, Cursor, Windsurf, Claude, OpenAI Codex, and
 
 ## Try Your First Sample Job: Fictional Two-CSV Order Reconciliation (`"0012"` vs `"12"` + Duplicate Refund)
 
+> **Note:** The unit tests in [`samples/order-reconciliation/`](samples/order-reconciliation/) **fail on purpose until the fix is applied**, so you can verify a real failing-then-passing test and diff.
+
 Built for agencies inheriting an AI-generated prototype, operations staff reconciling orders, and maintainers checking diffs, tests, and rollback safety — using **zero customer files** ([`samples/order-reconciliation/`](samples/order-reconciliation/)):
 
 - **`orders.csv`:** `4` fulfilled orders (`$169.00` gross), including leading-zero string ID `"0012"` (`$47.00`) alongside `"12"` (`$22.00`).
