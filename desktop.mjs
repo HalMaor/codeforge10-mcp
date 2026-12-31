@@ -9,7 +9,10 @@ import { once } from "node:events";
 import local from "./local.cjs";
 import bootstrap from "./bootstrap.cjs";
 
-const EXCLUDED_MCP_TOOLS = new Set(["codeforge_generate_visual_asset"]);
+const EXCLUDED_MCP_TOOLS = new Set([
+    "codeforge_generate_visual_asset",
+    "codeforge_pair_cf10",
+]);
 const ALLOWED_CHOP_ACTIONS = new Set([
     "resume",
     "decompose",
@@ -139,12 +142,12 @@ async function launch(selection) {
             const toolName = String(msg.params.name || "").trim();
             if (EXCLUDED_MCP_TOOLS.has(toolName)) {
                 if (msg.id !== undefined && msg.id !== null) {
+                    const detail = toolName === "codeforge_pair_cf10"
+                        ? "Tool 'codeforge_pair_cf10' is not exposed over MCP; engine pairing and trial setup are managed by the CodeForge 10 installer or inside the local Studio UI."
+                        : `Tool '${toolName}' is not exposed over MCP; generate visual assets inside the local CodeForge 10 Studio UI.`;
                     writeClientFrame(
                         process.stdout,
-                        buildRefusalReply(
-                            msg.id,
-                            `Tool '${toolName}' is not exposed over MCP; generate visual assets inside the local CodeForge 10 Studio UI.`
-                        ),
+                        buildRefusalReply(msg.id, detail),
                         clientFraming
                     );
                 }

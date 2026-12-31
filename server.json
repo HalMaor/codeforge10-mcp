@@ -3,7 +3,7 @@
   "name": "com.coreforge10/codeforge",
   "title": "CodeForge 10",
   "description": "1-click plug-and-play CodeForge 10 + CoreForge 10 AI software studio MCP ($0 14-day trial + $0.50 starter credits).",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "websiteUrl": "https://codeforge10.com/",
   "repository": {
     "url": "https://github.com/HalMaor/codeforge10-mcp",
@@ -12,9 +12,9 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/HalMaor/codeforge10-mcp/releases/download/v1.1.3/codeforge10-mcp-1.1.3.mcpb",
-      "version": "1.1.3",
-      "fileSha256": "ce39cc7ffb76034fa0f7cf69994ed8597377ccd9eb3d18343fec3ec9411fdd86",
+      "identifier": "https://github.com/HalMaor/codeforge10-mcp/releases/download/v1.1.4/codeforge10-mcp-1.1.4.mcpb",
+      "version": "1.1.4",
+      "fileSha256": "52836418c0ac5eb09194aca7c3e80a48ec00d24b4691c2bf0e7167c09ba13b84",
       "runtimeHint": "node",
       "transport": {
         "type": "stdio"
