@@ -27,7 +27,7 @@ class CodeForgeCatalog {
         }
         const definition = new api.McpStdioServerDefinition("CodeForge 10", spec.command);
         definition.args = spec.args;
-        definition.version = "1.1.1";
+        definition.version = "1.1.2";
         return [definition];
     }
 

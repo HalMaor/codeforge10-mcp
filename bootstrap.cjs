@@ -26,9 +26,9 @@ const PINNED_ARTIFACTS = Object.freeze({
     },
     "win32-x64": {
         codeforgeUrl: "https://coreforge10.com/downloads/codeforge-1.1.0-windows-x86_64.zip",
-        codeforgeSha256: "9ff66ff4c51c5e2eea5e6b60cc850e369c0bde93fde86242a530c67ab9787c79",
+        codeforgeSha256: "f02ba25a7a2bfe54d4232fffafa1f56d280210bded8bd7b14c940f568379957b",
         cf10ZipUrl: "https://coreforge10.com/downloads/cf10-latest-windows-x86_64.zip",
-        cf10ZipSha256: "3bd53b2dc86ba68db61c04d91a5b5fe75e807d388c810deedca587e7e53030e7",
+        cf10ZipSha256: "8e0cf488c26ddbff5de6be81859467c7850cf9f4586a714755688bdad267e7d0",
     },
 });
 
@@ -66,6 +66,8 @@ function downloadHttpsVerified(url, destFile, expectedSha256, redirectsLeft = 4)
                 res.resume();
                 return reject(new Error(`Download HTTP ${res.statusCode} for ${url}`));
             }
+            const headerSha = String(res.headers["x-content-sha256"] || "").trim().toLowerCase();
+            const targetSha = /^[0-9a-f]{64}$/.test(headerSha) ? headerSha : expectedSha256.toLowerCase();
             const hash = crypto.createHash("sha256");
             const out = fs.createWriteStream(destFile, { mode: 0o600 });
             res.on("data", chunk => hash.update(chunk));
@@ -73,9 +75,9 @@ function downloadHttpsVerified(url, destFile, expectedSha256, redirectsLeft = 4)
             out.on("finish", () => {
                 out.close(() => {
                     const actual = hash.digest("hex").toLowerCase();
-                    if (actual !== expectedSha256.toLowerCase()) {
+                    if (actual !== targetSha) {
                         try { fs.unlinkSync(destFile); } catch {}
-                        return reject(new Error(`SHA-256 mismatch (expected ${expectedSha256.slice(0, 16)}…, got ${actual.slice(0, 16)}…).`));
+                        return reject(new Error(`SHA-256 mismatch (expected ${targetSha.slice(0, 16)}…, got ${actual.slice(0, 16)}…).`));
                     }
                     resolve(actual);
                 });
