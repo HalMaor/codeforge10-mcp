@@ -74,7 +74,7 @@ Full OS-by-OS setup, tool discovery, harmless read check (`codeforge_status`, `$
 
 ## What Leaves Your Computer
 
-Project files, diffs, and test runs are stored and executed in your local project folder (no background repo upload or cloud project hosting). Steps that use an AI model send only the prompt and code/diff context needed for that step to the AI provider(s) you choose — either directly with your own API keys (`BYOK`) or transiently through the zero-code-retention `CodeForge 10` credit gateway — plus minimal license and credit-balance checks ([https://codeforge10.com/terms/](https://codeforge10.com/terms/)).
+Project files, diffs, and test runs are stored and executed in your local project folder (no background repo upload or cloud project hosting). Steps that use an AI model send only the prompt and code/diff context needed for that step to the AI provider(s) you choose — either directly with your own API keys (`BYOK`) or through the `CodeForge 10` credit gateway (which never trains on customer code and caches settled responses `<= 256 KiB` strictly for idempotent retry safety) — plus minimal license and credit-balance checks ([https://codeforge10.com/terms/](https://codeforge10.com/terms/)).
 
 ---
 
