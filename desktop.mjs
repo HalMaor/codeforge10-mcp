@@ -126,15 +126,16 @@ async function launch(selection) {
 
     let clientFraming = "newline";
 
-    const parseClient = createJsonRpcFrameParser((rawJson, framing) => {
-        clientFraming = framing;
-        let msg;
-        try {
-            msg = JSON.parse(rawJson);
-        } catch {
+    function handleOneClientMessage(msg) {
+        if (!msg || typeof msg !== "object" || Array.isArray(msg)) {
+            writeClientFrame(
+                process.stdout,
+                { jsonrpc: "2.0", id: null, error: { code: -32600, message: "Invalid JSON-RPC request object." } },
+                clientFraming
+            );
             return;
         }
-        if (msg && typeof msg === "object" && msg.method === "tools/call" && msg.params && typeof msg.params === "object") {
+        if (msg.method === "tools/call" && msg.params && typeof msg.params === "object") {
             const toolName = String(msg.params.name || "").trim();
             if (EXCLUDED_MCP_TOOLS.has(toolName)) {
                 if (msg.id !== undefined && msg.id !== null) {
@@ -167,6 +168,29 @@ async function launch(selection) {
         if (task.stdin && !task.stdin.destroyed && task.stdin.writable) {
             task.stdin.write(JSON.stringify(msg) + "\n");
         }
+    }
+
+    const parseClient = createJsonRpcFrameParser((rawJson, framing) => {
+        clientFraming = framing;
+        let parsed;
+        try {
+            parsed = JSON.parse(rawJson);
+        } catch {
+            return;
+        }
+        if (Array.isArray(parsed)) {
+            if (parsed.length === 0) {
+                writeClientFrame(
+                    process.stdout,
+                    { jsonrpc: "2.0", id: null, error: { code: -32600, message: "Empty JSON-RPC batch." } },
+                    clientFraming
+                );
+                return;
+            }
+            for (const item of parsed) handleOneClientMessage(item);
+            return;
+        }
+        handleOneClientMessage(parsed);
     });
 
     const parseChild = createJsonRpcFrameParser(rawJson => {
