@@ -70,6 +70,12 @@ Full OS-by-OS setup, tool discovery, harmless read check (`codeforge_status`, `$
 
 ---
 
+## What Leaves Your Computer
+
+Project files, diffs, and test runs are stored and executed in your local project folder (no background repo upload or cloud project hosting). Steps that use an AI model send only the prompt and code/diff context needed for that step to the AI provider(s) you choose — either directly with your own API keys (`BYOK`) or transiently through the zero-code-retention `CodeForge 10` credit gateway — plus minimal license and credit-balance checks ([https://codeforge10.com/terms/](https://codeforge10.com/terms/)).
+
+---
+
 ## Licensing
 
 The plain-text connector scripts and synthetic sample fixtures in this repository (`ide.cjs`, `local.cjs`, `bootstrap.cjs`, `desktop.mjs`, `samples/`) are licensed under the [MIT License](LICENSE). Installed `CodeForge 10` and `CoreForge 10` desktop software is governed by [`CF10-TERMS-EULA-1.4`](EULA.md) and [`CODEFORGE-10-SUPPLEMENT-1.1`](CODEFORGE-10-SUPPLEMENT-1.1.md) ([https://codeforge10.com/terms/](https://codeforge10.com/terms/)).
