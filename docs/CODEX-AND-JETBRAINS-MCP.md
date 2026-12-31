@@ -57,7 +57,7 @@ Start a new Codex session and send this read-only verification prompt:
 
 > List the MCP tools exposed by `codeforge10`, then call `codeforge_status` (read-only, `$0.00` AI spend) and report the local execution mode, `CoreForge 10` companion lease status, and active credit / BYOK provider status. Do not start any paid model call yet.
 
-Expected tool discovery (`v1.1.x`): `codeforge_status`, `codeforge_agent_manifest`, `codeforge_pair_cf10`, `codeforge_list_projects`, `codeforge_create_project`, `codeforge_plan_consensus`, `codeforge_chop_step`, `codeforge_adjudicate`, `codeforge_generate_visual_asset`, `codeforge_cut_release`.
+Expected tool discovery (`9` software-engineering tools on `v1.1.x`; visual asset generation stays inside the local `127.0.0.1` Studio UI): `codeforge_status`, `codeforge_agent_manifest`, `codeforge_pair_cf10`, `codeforge_list_projects`, `codeforge_create_project`, `codeforge_plan_consensus`, `codeforge_chop_step`, `codeforge_adjudicate`, `codeforge_cut_release`.
 
 ### C. Clean Removal
 

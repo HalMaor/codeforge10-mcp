@@ -1,4 +1,4 @@
-# CodeForge 10 — Plug-and-Play AI Studio & MCP Connector (`v1.1.2`)
+# CodeForge 10 — Plug-and-Play AI Studio & MCP Connector (`v1.1.3`)
 
 **CoreForge 10 LLC** · [https://codeforge10.com/#start](https://codeforge10.com/#start) · [https://coreforge10.com/codeforge/](https://coreforge10.com/codeforge/) · MIT Connector License
 
