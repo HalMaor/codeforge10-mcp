@@ -1,0 +1,5 @@
+order_id,customer_code,subtotal_cents,shipping_cents,status
+0012,NORTH-01,4200,500,fulfilled
+12,SOUTH-12,1900,300,fulfilled
+0048,EAST-04,6500,0,fulfilled
+0105,WEST-09,3100,400,fulfilled
