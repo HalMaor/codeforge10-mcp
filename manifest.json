@@ -3,10 +3,10 @@
     "name": "CoreForge 10 LLC"
   },
   "name": "codeforge10-mcp",
-  "version": "1.1.0",
-  "homepage": "https://coreforge10.com/codeforge",
+  "version": "1.1.1",
+  "homepage": "https://codeforge10.com/",
   "license": "MIT",
-  "description": "Use ten local CodeForge 10 tools from your AI client through the installed desktop engine.",
+  "description": "1-click plug-and-play CodeForge 10 + CoreForge 10 AI software studio connector ($0 14-day trial + $0.50 free starter AI credits).",
   "manifest_version": "0.3",
   "display_name": "CodeForge 10",
   "compatibility": {
@@ -20,11 +20,18 @@
     ]
   },
   "user_config": {
+    "accept_terms": {
+      "type": "boolean",
+      "title": "Accept Terms & Finish 1-Click Setup (EULA 1.4 + Supplement 1.1)",
+      "description": "Automatically download/verify CodeForge 10 + CoreForge 10, activate your $0.00 14-day trial key, and claim $0.50 in free starter AI credits (https://codeforge10.com/terms/).",
+      "default": false,
+      "required": false
+    },
     "executable": {
       "type": "file",
-      "title": "Verified CodeForge 10 application",
-      "description": "Select codeforge or codeforge.exe by full local path. Startup may activate a $0.00 14-day trial. See the bundled Terms and setup instructions.",
-      "required": true
+      "title": "Optional Custom CodeForge 10 Path (Auto-Detected by Default)",
+      "description": "Leave blank to auto-detect or auto-install CodeForge 10 + CoreForge 10 in the standard OS application folder.",
+      "required": false
     }
   },
   "server": {
@@ -35,7 +42,10 @@
       "args": [
         "${__dirname}/desktop.mjs",
         "${user_config.executable}"
-      ]
+      ],
+      "env": {
+        "CODEFORGE_ACCEPT_TERMS": "${user_config.accept_terms}"
+      }
     }
   },
   "tools_generated": true

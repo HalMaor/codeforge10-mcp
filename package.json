@@ -1,0 +1,72 @@
+{
+  "author": {
+    "name": "CoreForge 10 LLC"
+  },
+  "name": "codeforge10-mcp",
+  "version": "1.1.1",
+  "homepage": "https://codeforge10.com/",
+  "license": "MIT",
+  "description": "1-click plug-and-play CodeForge 10 + CoreForge 10 AI software studio connector ($0 14-day trial + $0.50 free starter AI credits).",
+  "displayName": "CodeForge 10 — Plug-and-Play AI Studio & MCP",
+  "publisher": "coreforge10",
+  "engines": {
+    "vscode": "^1.102.0"
+  },
+  "main": "./ide.cjs",
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "files": [
+    "ide.cjs",
+    "local.cjs",
+    "bootstrap.cjs",
+    "README.md",
+    "LICENSE",
+    "EULA.md",
+    "CODEFORGE-10-SUPPLEMENT-1.1.md"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeforge10.oneClickSetup",
+        "title": "CodeForge 10: Accept Terms & Finish 1-Click Setup"
+      },
+      {
+        "command": "codeforge10.openStudio",
+        "title": "CodeForge 10: Open Plug-and-Play Studio"
+      }
+    ],
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "codeforge10-mcp",
+        "label": "CodeForge 10"
+      }
+    ],
+    "configuration": {
+      "title": "CodeForge 10",
+      "properties": {
+        "codeforge10.executablePath": {
+          "type": "string",
+          "scope": "machine",
+          "description": "Optional custom path to codeforge or codeforge.exe. Leave blank for automatic plug-and-play detection & 1-click Twin-Engine setup.",
+          "default": ""
+        }
+      }
+    }
+  }
+}

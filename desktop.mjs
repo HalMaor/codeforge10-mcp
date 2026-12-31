@@ -3,13 +3,24 @@
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import local from "./local.cjs";
+import bootstrap from "./bootstrap.cjs";
 
 async function launch(selection) {
-    const spec = selection.length === 1 && local(selection[0]);
+    const candidateArg = (selection[0] && selection[0] !== "--auto") ? selection[0] : "";
+    const acceptEnv = String(process.env.CODEFORGE_ACCEPT_TERMS || "").toLowerCase();
+    const acceptFlag = selection.includes("--accept-terms") || acceptEnv === "1" || acceptEnv === "true";
+    let spec = local(candidateArg);
+
+    if ((!spec || !bootstrap.checkEntitledAndPaired(spec.command)) && acceptFlag && !bootstrap.isAutoTrialOptedOut()) {
+        spec = await bootstrap.runOneClickSetup({ openStudio: false });
+    }
     if (!spec) {
-        console.error("Select a local CodeForge 10 application by full path (codeforge or codeforge.exe).");
+        console.error(
+            "CodeForge 10 is not installed yet. Enable 'Accept Terms & 1-Click Auto-Setup' in connector settings or download the 1-click installer at https://codeforge10.com/"
+        );
         return 2;
     }
+
     const task = spawn(spec.command, spec.args, {
         stdio: [0, 1, 2], windowsHide: true, shell: false
     });
@@ -31,7 +42,7 @@ async function launch(selection) {
 
 try {
     process.exitCode = await launch(process.argv.slice(2));
-} catch {
-    console.error("The selected application could not launch. Check the file and its execution permissions.");
+} catch (err) {
+    console.error(`CodeForge 10 could not launch: ${err?.message || "check installation or visit https://codeforge10.com/"}`);
     process.exitCode = 1;
 }
